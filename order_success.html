@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Successful</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f4f6f9;
+            padding: 60px 20px;
+        }
+        .box {
+            background: white;
+            padding: 40px;
+            max-width: 500px;
+            margin: auto;
+            border-radius: 12px;
+        }
+        h1 { color: green; }
+        a {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h1>Order Placed Successfully!</h1>
+
+    <h3>Thank you, {{ order.customer_name }}!</h3>
+
+    <p>Your order number is #{{ order.id }}</p>
+
+    <p>Total Amount: ₹{{ order.total_amount }}</p>
+
+    <p>Payment: {{ order.payment_method }}</p>
+
+    <p>Your order will be delivered to:</p>
+    <p>{{ order.address }}</p>
+
+    <a href="{% url 'home' %}">Continue Shopping</a>
+</div>
+</body>
+</html>

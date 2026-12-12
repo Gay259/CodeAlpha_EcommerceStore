@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }} - CodeAlpha Store</title>
+    <link rel="stylesheet" href="/static/store/style.css">
+</head>
+<body>
+
+    <header>
+        <h2>CodeAlpha Store</h2>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'cart' %}">Cart</a>
+    </header>
+
+    <section class="product-detail">
+
+        <h1>{{ product.name }}</h1>
+
+        {% if product.image %}
+            <img src="{{ product.image }}"
+                 alt="{{ product.name }}"
+                 width="300">
+        {% endif %}
+
+        <p>{{ product.description }}</p>
+
+        <h2>Price: ₹{{ product.price }}</h2>
+
+        <p>Available Stock: {{ product.stock }}</p>
+
+        {% if product.stock > 0 %}
+            <form method="POST"
+                  action="{% url 'add_to_cart' product.id %}">
+                {% csrf_token %}
+                <button type="submit">Add to Cart</button>
+            </form>
+        {% else %}
+            <p>Out of Stock</p>
+        {% endif %}
+
+        <a href="{% url 'home' %}">Continue Shopping</a>
+
+    </section>
+
+</body>
+</html>

@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout - CodeAlpha Store</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 18px;
+            box-sizing: border-box;
+        }
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 14px 25px;
+            border: none;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+        .total {
+            font-size: 22px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Checkout</h1>
+
+    <h3>Order Summary</h3>
+
+    {% for item in cart_items %}
+        <p>
+            {{ item.product.name }} × {{ item.quantity }}
+            - ₹{{ item.subtotal }}
+        </p>
+    {% endfor %}
+
+    <p class="total">Total: ₹{{ total }}</p>
+
+    <hr>
+
+    <h3>Delivery Details</h3>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Full Name</label>
+        <input type="text" name="customer_name"
+               placeholder="Enter your name" required>
+
+        <label>Email</label>
+        <input type="email" name="email"
+               placeholder="Enter your email" required>
+
+        <label>Phone Number</label>
+        <input type="tel" name="phone"
+               placeholder="Enter phone number"
+               pattern="[0-9]{10}" required>
+
+        <label>Delivery Address</label>
+        <textarea name="address"
+                  placeholder="Enter complete address"
+                  required></textarea>
+
+        <h3>Payment Method</h3>
+        <p>Cash on Delivery (COD)</p>
+
+        <button type="submit">Place Order</button>
+    </form>
+
+    <p><a href="{% url 'cart' %}">Back to Cart</a></p>
+</div>
+</body>
+</html>
